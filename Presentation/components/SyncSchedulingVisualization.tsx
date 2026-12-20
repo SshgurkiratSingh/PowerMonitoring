@@ -93,7 +93,11 @@ export default function SyncSchedulingVisualization({
   const [serverSignature, setServerSignature] = useState("A7F3E2");
   const [node1Signature, setNode1Signature] = useState("A7F3E2");
   const [node2Signature, setNode2Signature] = useState("A7F3E2");
-  const [lastSync, setLastSync] = useState(Date.now());
+  const [lastSync, setLastSync] = useState<number | null>(null);
+
+  useEffect(() => {
+    setLastSync(Date.now());
+  }, []);
   const [currentStep, setCurrentStep] = useState<number>(SYNC_STEPS.length);
   const [activeSyncTargets, setActiveSyncTargets] = useState<NodeKey[]>([]);
   const [syncLog, setSyncLog] = useState<SyncLogEntry[]>([]);
@@ -794,7 +798,7 @@ export default function SyncSchedulingVisualization({
               )}
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              Last sync: {new Date(lastSync).toLocaleTimeString()}
+              Last sync: {lastSync ? new Date(lastSync).toLocaleTimeString() : "--:--:--"}
             </p>
           </div>
 
@@ -838,7 +842,7 @@ export default function SyncSchedulingVisualization({
               )}
             </div>
             <p className="text-xs text-gray-500 mt-2">
-              Last sync: {new Date(lastSync).toLocaleTimeString()}
+              Last sync: {lastSync ? new Date(lastSync).toLocaleTimeString() : "--:--:--"}
             </p>
           </div>
 
@@ -870,7 +874,7 @@ export default function SyncSchedulingVisualization({
               </p>
             </div>
             <span className="text-xs text-gray-400">
-              Last sync {new Date(lastSync).toLocaleTimeString()}
+              Last sync {lastSync ? new Date(lastSync).toLocaleTimeString() : "--:--:--"}
             </span>
           </div>
 

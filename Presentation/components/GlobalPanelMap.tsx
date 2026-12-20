@@ -635,6 +635,7 @@ const GlobalPanelMap = ({ inView }: GlobalPanelMapProps) => {
                         r={20}
                         fill={color}
                         fillOpacity={0.15}
+                        initial={{ r: 16, opacity: 0.6 }}
                         animate={{ r: [16, 24], opacity: [0.6, 0] }}
                         transition={{
                           duration: 1.8,
